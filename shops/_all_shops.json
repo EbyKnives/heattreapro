@@ -133,17 +133,16 @@
     "phone": "(408) 736-8500"
   },
   {
-    "name": "Texas Knifemaker's Supply",
-    "location": "📍 Houston, TX",
-    "services": "Knife supply house since 1980 with in-house heat treat and cryogenic tempering of air-quenching steels, plus sharpening services. A community fixture — recommended repeatedly on BladeForums and listed by the Texas knifemaking community.",
-    "url": "https://www.texasknife.com/",
+    "name": "Phenix Knives",
+    "location": "📍 Bellville, TX (317 E Main St)",
+    "services": "Custom knifemaker's forge — hand-forging high carbon tool steels since 1997, with heat treating service for makers' blades by order form. Jantz Supply routes its heat-treat customers here after acquiring Texas Knifemaker's Supply.",
+    "url": "https://www.phenixknives.com/hand-forged-knives/heat-treating/",
     "tags": [
       "Blades",
-      "Cryo",
-      "Knife Supply"
+      "Tool Steel"
     ],
     "section": "small",
-    "phone": null
+    "phone": "(713) 724-6813"
   },
   {
     "name": "MED TEK, Inc.",
