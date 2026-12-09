@@ -28,19 +28,6 @@
     "phone": "(208) 262-0500 x21"
   },
   {
-    "name": "Pristine Heat Treat",
-    "location": "📍 New Braunfels, TX (493 Pecan Farms)",
-    "services": "Advanced vacuum furnaces, quenching systems, and cryogenic chambers. Tailored recipes: normalizing, austenitizing, quenching, tempering, cryo.",
-    "url": "https://www.pristineheattreat.com/",
-    "tags": [
-      "Vacuum",
-      "Cryo",
-      "Custom Recipes"
-    ],
-    "section": "small",
-    "phone": null
-  },
-  {
     "name": "Metalex Thermal Specialties",
     "location": "📍 Berthoud, CO (205 Turner Ave)",
     "services": "Industry leader in knife blade hardening. Vacuum furnace with proprietary racking system to prevent warping. Oil hardening available. Thousands of blades/month.",
@@ -731,19 +718,6 @@
     ],
     "section": "large",
     "phone": null
-  },
-  {
-    "name": "Lark Heat Treating",
-    "location": "📍 Houston, TX (6640 Mayard Rd)",
-    "services": "Founded 1978. ISO 9001:2015, MTI member. Carburizing, carbonitriding, gas nitriding, stress relieving, solution anneal, quench &amp; temper. Customers range from local machine shops to international oil &amp; gas.",
-    "url": "https://www.larkheat.com/",
-    "tags": [
-      "Nitriding",
-      "Carburizing",
-      "ISO 9001"
-    ],
-    "section": "large",
-    "phone": "(713) 937-9089"
   },
   {
     "name": "Ohio Metallurgical Service",
