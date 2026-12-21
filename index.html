@@ -401,6 +401,49 @@
             font-size: 0.9rem;
         }
 
+        /* Category tabs */
+        .cat-bar {
+            max-width: 1200px;
+            margin: 0.75rem auto 0;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cat-chip {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cat-chip:hover { color: var(--accent); border-color: var(--accent); }
+
+        .cat-chip .cnt {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            padding: 0.05rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .cat-chip.active { color: #000; }
+        .cat-chip.active .cnt { background: rgba(0, 0, 0, 0.18); }
+        .cat-chip.active.cat-all { background: var(--accent); border-color: var(--accent); }
+        .cat-chip.active.cat-small { background: var(--small-badge); border-color: var(--small-badge); color: #000; }
+        .cat-chip.active.cat-full { background: var(--full-badge); border-color: var(--full-badge); color: #000; }
+        .cat-chip.active.cat-large { background: var(--large-badge); border-color: var(--large-badge); color: #fff; }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
@@ -416,6 +459,8 @@
             .card-phone a { display: inline-block; padding: 0.65rem 0; }
             .card-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
             .cta-section { padding: 1.5rem; }
+            .cat-bar { margin-top: 0.5rem; gap: 0.4rem; }
+            .cat-chip { padding: 0.55rem 0.85rem; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -431,6 +476,12 @@
             <li><a href="#submit">Submit a Shop</a></li>
         </ul>
     </nav>
+    <div class="cat-bar" id="cat-bar">
+        <button type="button" class="cat-chip active cat-all" data-cat="all">All <span class="cnt"></span></button>
+        <button type="button" class="cat-chip cat-small" data-cat="small">Small Batch <span class="cnt"></span></button>
+        <button type="button" class="cat-chip cat-full" data-cat="full">Full Range <span class="cnt"></span></button>
+        <button type="button" class="cat-chip cat-large" data-cat="large">Large Scale <span class="cnt"></span></button>
+    </div>
 </header>
 
 <section class="hero">
@@ -2078,6 +2129,54 @@
     var noResults = document.getElementById('no-results');
     var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
     var sections = Array.prototype.slice.call(document.querySelectorAll('#small-batch, #full-range, #large-scale, #featured'));
+    // ---- Category tabs ----
+    var CAT_SECTION = { small: 'small-batch', full: 'full-range', large: 'large-scale' };
+    var activeCat = 'all';
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+
+    chips.forEach(function (chip) {
+        var cat = chip.getAttribute('data-cat');
+        var n;
+        if (cat === 'all') { n = cards.length; }
+        else {
+            var sec = document.getElementById(CAT_SECTION[cat]);
+            n = sec ? sec.querySelectorAll('.card').length : 0;
+        }
+        var cnt = chip.querySelector('.cnt');
+        if (cnt) { cnt.textContent = n; }
+    });
+
+    function updateChips() {
+        chips.forEach(function (chip) {
+            chip.classList.toggle('active', chip.getAttribute('data-cat') === activeCat);
+        });
+    }
+
+    function setCat(cat) {
+        activeCat = cat;
+        updateChips();
+        filter();
+        var header = document.querySelector('header');
+        var top = header ? header.offsetHeight : 0;
+        var target = document.querySelector('.container');
+        if (target) {
+            var y = target.getBoundingClientRect().top + window.pageYOffset - top - 8;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () { setCat(chip.getAttribute('data-cat')); });
+    });
+
+    var navCatMap = { '#small-batch': 'small', '#full-range': 'full', '#large-scale': 'large' };
+    Array.prototype.slice.call(document.querySelectorAll('.nav-links a')).forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (navCatMap[href]) {
+            a.addEventListener('click', function (e) { e.preventDefault(); setCat(navCatMap[href]); });
+        }
+    });
+
 
     function filter() {
         var q = norm(input.value);
@@ -2090,10 +2189,13 @@
         var aliasRe = aliases.length ? new RegExp('\\b(' + aliases.join('|') + ')\\b', 'i') : null;
         var total = 0;
         cards.forEach(function (card) {
+            var sec = card.closest('section');
+            var inCat = (activeCat === 'all') || (sec && sec.id === CAT_SECTION[activeCat]);
             var text = norm(card.textContent);
             var match = !q || text.indexOf(q) !== -1 || (aliasRe && aliasRe.test(text));
-            card.classList.toggle('hidden', !match);
-            if (match) { total++; }
+            var show = inCat && match;
+            card.classList.toggle('hidden', !show);
+            if (show) { total++; }
         });
         sections.forEach(function (sec) {
             sec.classList.toggle('hidden', !sec.querySelector('.card:not(.hidden)'));
